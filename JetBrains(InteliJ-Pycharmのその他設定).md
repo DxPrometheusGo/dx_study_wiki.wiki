@@ -1,2 +1,2 @@
 #日本語化
-* [Pleiadesプラグイン](https://meargedoc.osdn.jp/)をダウンロード
+* [Pleiadesプラグイン](https://mergedoc.osdn.jp/)をダウンロード
