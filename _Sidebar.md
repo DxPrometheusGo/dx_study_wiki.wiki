@@ -3,3 +3,4 @@
 * 第１段階
   * [[各種必要ツールインストール]]
   * [[vue導入]]
+  * [[JetBrains(InteliJ+Pycharmのその他設定)]]
