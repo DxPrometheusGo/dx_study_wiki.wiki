@@ -1,4 +1,4 @@
-## vueプロジェクト連携
+## vueGitプロジェクト連携
 ### 流れ
 * vue版HelloWorld
 * gitにリポジトリ作成
