@@ -2,6 +2,7 @@
 ## 目的
 * githubの使い方を学ぶ
 * 他のIDEに連携する
+ * javaは、InteliJ
  * pythonは、pycharm
  * vueは、vscode
 * pythonを使ったAPI作成
