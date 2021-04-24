@@ -1,4 +1,4 @@
-# はじめてのgithub
+# DX…というか、UI(vue.js)+API(Python)+API(Java)でのWeb画面構築の勉強
 ## 目的
 * githubの使い方を学ぶ
 * 他のIDEに連携する
