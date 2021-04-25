@@ -5,3 +5,5 @@
     * [[vue導入]]
     * [[JetBrains(InteliJ+Pycharmのその他設定)]]
   * [[git連携]]
+* 第１段階
+  * [[PythonでREST APIを作成してみる]]
