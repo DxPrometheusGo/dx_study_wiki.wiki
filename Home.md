@@ -15,7 +15,7 @@
 
 ### 第２段階
 * vueを使った画面作成（INPUTは固定値）
-* pythonを使ったAPI作成（DB連携なし）
+* pythonを使ったAPI作成
 
 ### 第３段階
 * vueとpythonを結合
