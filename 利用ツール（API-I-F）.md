@@ -8,10 +8,7 @@
 * Node.js
 * 以下コマンドラインよりインストール(多分npm installコマンドで入るはず)
   * json-server : モックアップツール（仮）
-  * chart.js : グラフ表示用
-  * axios : api呼び出し用
   * redoc-cli : api I/F HTML化
-  * vuetify : 画面デザイン用
 #### 言語
 * Swagger
 * yamlファイルで作成
