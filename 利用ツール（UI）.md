@@ -15,7 +15,8 @@
 * 以下コマンドラインよりインストール(多分npm installコマンドで入るはず)
   * Vue@CLI
   * vuetify
-
+  * chart.js : グラフ表示用
+  * axios : api呼び出し用
 #### 言語
   * vue.js : Javascriptフレームワーク
   * vuetify : 画面デザイン用
