@@ -72,3 +72,5 @@
   * IDE
     * リポジトリの複製
     * 複製の際、問われるgithubURLに先ほどのURLを貼り付け
+* 参考サイト
+  * [GitHubでssh接続する手順](https://qiita.com/shizuma/items/2b2f873a0034839e47ce)
