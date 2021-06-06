@@ -3,33 +3,31 @@
 #### インストール
 * InteliJ
 * git for windows
-* 以下コマンドラインよりインストール(多分npm installコマンドで入るはず)
-  * Vue@CLI
-  * vuetify
-  * chart.js : グラフ表示用
-  * axios : api呼び出し用
-  * json-server: ローカルモックサーバ（仮）
 #### 言語など
   * Java16
   * SpringBoot：APIフレームワーク
-    * (参考サイト)[https://qiita.com/aky100200/items/e76eece582d2248a2d0c]
+    * [参考サイト](https://qiita.com/aky100200/items/e76eece582d2248a2d0c)
+    * 選定理由
+      * 参考になるサイトがおおく、開発が進めやすい
+      * 古いものではなく、現状ShareNo1
+      * buildで作成されるjarですべてが完結できているみたい(Tomcatなどの実行環境含む)なので、デプロイ対象のサーバへの環境設定の手間を減らすことができる
     * Spring initializr 設定内容
-      * Java:16
-      * 
+![設定内容](https://github.com/DxPrometheusGo/dx_study_wiki/blob/main/api_springinitializr_config_info.png)
 
 #### ローカル起動方法
 * gitクローン
-  * VSCODEのGUIでできるはず
+  * InteliJのGUIでできるはず
   * gitリポジトリのURLをコピーして、実施
 * 実行環境を整える
-  * ターミナルからコマンド実行`npm install`
-* モックサーバ（仮）用意
-  * 現時点（2021.5.29）ではjson-serverで動いている（今後変更予定）
-  * 別のターミナルを新規起動してコマンド実行`json-server --watch db.json`
-  * (参考)レスポンスモックファイルはプロジェクト直下の「db.json」にあるので、これを変更すればAPIごとのレスポンスを変更できる
-* UIサービス起動
-  * ターミナルからコマンド実行`npm run serve:mock`
-  * 「:mock」は現時点ではなくてもよい。
-    - 環境によってAPIサービスを切り替えたいために環境URLを外だししている->.env.mockファイルに定義しているAPIのエンドポイント
-    - package.jsonのscriptsに記載している「serve:mock」という文字列でモード切替->環境切り替えを実現する予定だが、まだやってないので、指定しなくても一緒
-
+  * gradleですべてを統合管理している
+  * サービスを立ち上げる場合は、Gradleタブ -> api -> Tasks -> application -> bootRunを実行  
+    ※APIサービスは `「http://localhost:8080」` で上がる
+* 動作確認（UIからの起動確認）
+  * APIサービスが立ち上がっている状態で、以下実施。
+  * ターミナルからコマンド実行`npm run serve:dev`  
+    ※UI側でサービス起動時に環境ごとの切り分けをできるようにしている。
+     ```
+      serve:dev  -> ローカルのAPI`http://localhost:8080`がAPIのエンドポイント  
+      serve:mock -> ローカルのjson-db`http://localhost:3000`がAPIのエンドポイント  
+     ```
+    なので、`npm run serve:dev` で画面を立ち上げて、ログイン可能であることを確認できれば稼働確認OK
