@@ -1,0 +1,113 @@
+* テーブル定義はAPIに寄せてできるだけAPI部分が簡単になるようにした。
+* スキルの部分はマスタ管理では表現が難しいので別に分けた。
+
+
+CREATE DATABASE DB_PROMETEUS;
+USE DB_PROMETEUS;
+
+--ユーザーテーブル
+CREATE TABLE DB_PROMETEUS.USER(
+	USERID				VARCHAR(10),
+	PASSWORD			VARCHAR(20),
+	FIRSTNAME			VARCHAR(20),
+	LASTNAME			VARCHAR(20),
+	MEMO				VARCHAR(200),
+	SELECTORGANIZATION	VARCHAR(10),	--REFFERENCE MASTERDETAIL.MASTERDETAILID
+	SELECTAUTHORITY		VARCHAR(1),		--1:MASTER,2:USER
+	SELECTCERTIFICATE	VARCHAR(1),		--1:MASTER,2:USER
+	PRIMARY KEY(USERID)
+);
+INSERT INTO DB_PROMETEUS.USER VALUE
+('100001','password','山田','太郎','メモ','100000','1','1'),
+('100002','password','鈴木','花子','メモ','100000','2','1'),
+('100003','password','田中','次郎','メモ','200000','1','2'),
+('100004','password','佐藤','優子','メモ','200000','2','2'),
+;
+--スキルテーブル
+CREATE TABLE DB_PROMETEUS.SKILL(
+	SKILLID				VARCHAR(10),
+	SKILLTITLE			VARCHAR(20),
+	SKILLCD				VARCHAR(1),		--1:VENDOR,2:EXPERIENCE,3:ATTENDANCESEMINAR
+	PRIMARY KEY(SKILLID)
+);
+INSERT INTO DB_PROMETEUS.SKILL VALUE
+('AWS'      ,'AWS'                   ,'1'),
+('Azure'    ,'Azure'                 ,'1'),
+('Other'    ,'Other'                 ,'1'),
+('Java'     ,'Java'                  ,'2'),
+('Degi'     ,'デジタル技術'          ,'2'),
+('CloudSem' ,'クラウド関連セミナー'  ,'3'),
+('AgileSem' ,'アジャイル関連セミナー','3'),
+('JavaSem'  ,'Java関連セミナー'      ,'3')
+;
+--スキル明細テーブル
+CREATE TABLE DB_PROMETEUS.SKILLDETAIL(
+	SKILLDETAILID		VARCHAR(15),
+	SKILLID				VARCHAR(10),	--REFFERENCE SKILL.SKILLID
+	NAME				VARCHAR(100),
+	PRIMARY KEY(SKILLDETAILID)
+);
+INSERT INTO DB_PROMETEUS.SKILLDETAIL VALUE
+('AWS001'      ,'AWS'                   ,'AWSプラクティショナー'),
+('AWS002'      ,'AWS'                   ,'AWSアソシエイト（デベロッパー）'),
+('AWS003'      ,'AWS'                   ,'AWSアソシエイト（アーキテクト）'),
+('AWS004'      ,'AWS'                   ,'AWSプロフェッショナル（運用・デベロッパー）'),
+('AWS005'      ,'AWS'                   ,'AWSプロフェッショナル'),
+('Azure001'    ,'Azure'                 ,'AzureFundamentals'),
+('Azure002'    ,'Azure'                 ,'AzureDeveloperAssosiate'),
+('Azure003'    ,'Azure'                 ,'AzureSecurityEngineerAssosiate'),
+('Azure004'    ,'Azure'                 ,'AzureAdministratorAssosiate'),
+('Azure005'    ,'Azure'                 ,'AzureDevOpsEngineerExpert'),
+('Other001'    ,'Other'                 ,'LinuC-1'),
+('Other002'    ,'Other'                 ,'JavaSilver'),
+('Other003'    ,'Other'                 ,'JavaGold'),
+('Other004'    ,'Other'                 ,'OracleSilver'),
+('Other005'    ,'Other'                 ,'Docker Certied Associate Exam'),
+('Other006'    ,'Other'                 ,'Certied Kubernetes Application Developer'),
+('Java001'     ,'Java'                  ,'JavaによりWebシステム実装の経験１年以上'),
+('Java002'     ,'Java'                  ,'JavaによりWebシステム設計の経験１年以上'),
+('Degi001'     ,'デジタル技術'          ,'実業務においてデジタル技術を用いた開発経験がある'),
+('Degi002'     ,'デジタル技術'          ,'実業務においてデジタル技術を用いた設計をした経験がある'),
+('CloudSem001' ,'クラウド関連セミナー'  ,'クラウド人材育成プログラム座学・ハンズオン'),
+('CloudSem002' ,'クラウド関連セミナー'  ,'クラウド人材育成プログラム（実習演習）'),
+('CloudSem003' ,'クラウド関連セミナー'  ,'CN100：Dockerコンテナ入門'),
+('CloudSem004' ,'クラウド関連セミナー'  ,'CN120：Kubernetesアプリケーション入門'),
+('AgileSem001' ,'アジャイル関連セミナー','アジャイル知識習得のセミナー'),
+('AgileSem002' ,'アジャイル関連セミナー','アジャイルのためのCICDツール体験'),
+('AgileSem003' ,'アジャイル関連セミナー','アジャイル型開発手法に習得に向けた育成トレーニング'),
+('JavaSem001'  ,'Java関連セミナー'      ,'Javaアーキテクト育成プログラム（オブジェクト指向習得）')
+;
+--ユーザースキルテーブル
+CREATE TABLE DB_PROMETEUS.USERSKILL(
+	USERID				VARCHAR(10),	--REFFERENCE USER.USERID
+	SKILLDETAILID		VARCHAR(15),	--REFFERENCE SKILLDETAIL.SKILLDETAILID
+	PRIMARY KEY(USERID,SKILLDETAILID)
+);
+--マスタテーブル
+CREATE TABLE DB_PROMETEUS.MASTER(
+	MASTERID			VARCHAR(20),
+	MASTERNAME			VARCHAR(50),
+	PRIMARY KEY(MASTERID)
+);
+INSERT INTO DB_PROMETEUS.MASTER VALUE
+('000001','Organization'),
+('000002','License'),
+('000003','Authority')
+;
+
+--マスタ明細テーブル
+CREATE TABLE DB_PROMETEUS.MASTERDETAIL(
+	MASTERDETAILID		VARCHAR(10),
+	MASTERID			VARCHAR(20),	--REFFERENCE MASTER.MASTERID
+	LABEL				VARCHAR(50),
+	LABELDISPLAY		VARCHAR(50),	
+	PRIMARY KEY(MASTERDETAILID)
+);
+--インフォメーションテーブル
+CREATE TABLE DB_PROMETEUS.INFORMATION(
+	INFOID				NT AUTO_INCREMENT,
+	DISPLAYTEXT			VARCHAR(200),
+	DISPLAYDATE			DATE,
+	PRIMARY KEY(INFOID)
+);
+
