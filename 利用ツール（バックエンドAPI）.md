@@ -31,3 +31,9 @@
       serve:mock -> ローカルのjson-db`http://localhost:3000`がAPIのエンドポイント  
      ```
     なので、`npm run serve:dev` で画面を立ち上げて、ログイン可能であることを確認できれば稼働確認OK
+
+
+***
+コンソールの文字化け対応　なんかいろいろあってどれかがはまる。
+https://www.purin-it.com/spring-boot-crud-3
+https://qiita.com/aky100200/items/4fdd40aeebb178d94355
