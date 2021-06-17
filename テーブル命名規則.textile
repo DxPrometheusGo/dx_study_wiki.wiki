@@ -111,3 +111,8 @@ CREATE TABLE DB_PROMETEUS.INFORMATION(
   PRIMARY KEY(INFOID)
 );
 
+
+***
+RDSのMYSQLは初期設定のままだと日本語が文字化けする
+DBの文字コードを変更しないといけない。テーブルを作る前に実施するべし。
+https://qiita.com/moonbass630/items/79d753ba0fd2e7f48365
