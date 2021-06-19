@@ -7,7 +7,8 @@
 * git for windows
 * Node.js
 * 以下コマンドラインよりインストール(多分npm installコマンドで入るはず)
-  * json-server : モックアップツール（仮）
+  * ~~json-server : モックアップツール（仮）~~
+  * prism(@stoplight/prism-cli) : モックアップツール
   * redoc-cli : api I/F HTML化
 #### 言語
 * Swagger
