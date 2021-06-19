@@ -14,4 +14,4 @@
 * yamlファイルで作成
 #### 使い方
 * 作成したyamlファイルをVSCode上で右クリック→Preview...でイメージが表示される
-* `redoc-cli bundle dxStudyApi.yaml`をターミナルでたたけばHTMLファイル化される
+* `redoc-cli bundle dxStudyOpenApi.yaml`をターミナルでたたけばHTMLファイル化される
