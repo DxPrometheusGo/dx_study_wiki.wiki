@@ -4,7 +4,7 @@
 * InteliJ
 * git for windows
 #### 言語など
-  * Java16
+  * Java~~16~~ 11に変更 JDKはCorretto 11を使用
   * SpringBoot：APIフレームワーク
     * [参考サイト](https://qiita.com/aky100200/items/e76eece582d2248a2d0c)
     * 選定理由
