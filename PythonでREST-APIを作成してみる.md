@@ -10,4 +10,4 @@
 
   * djangoFrameWork導入に関する設定
     * サイト記載の方法では実施できず（Python3.9だからか？）
-    * [ここ}(https://udemy.benesse.co.jp/development/python-work/django-rest-framework.html)を参照した。
+    * [ここ](https://udemy.benesse.co.jp/development/python-work/django-rest-framework.html)を参照した。
