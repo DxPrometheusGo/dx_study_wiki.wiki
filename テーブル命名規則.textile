@@ -1,11 +1,13 @@
 * テーブル定義はAPIに寄せてできるだけAPI部分が簡単になるようにした。
 * スキルの部分はマスタ管理では表現が難しいので別に分けた。
 
-
+```
 CREATE DATABASE DB_PROMETEUS;
 USE DB_PROMETEUS;
-
-##ユーザーテーブル
+```
+  
+* ユーザーテーブル
+```
 CREATE TABLE DB_PROMETEUS.USER(
   USERID        VARCHAR(10),
   PASSWORD      VARCHAR(20),
@@ -23,7 +25,11 @@ INSERT INTO DB_PROMETEUS.USER VALUE
 ('100003','password','田中','次郎','メモ','200000','1','2'),
 ('100004','password','佐藤','優子','メモ','200000','2','2')
 ;
-##スキルテーブル
+```
+
+* スキルテーブル
+```
+
 CREATE TABLE DB_PROMETEUS.SKILL(
   SKILLID        VARCHAR(10),
   SKILLTITLE      VARCHAR(20),
@@ -40,7 +46,10 @@ INSERT INTO DB_PROMETEUS.SKILL VALUE
 ('AgileSem' ,'アジャイル関連セミナー','3'),
 ('JavaSem'  ,'Java関連セミナー'      ,'3')
 ;
-##スキル明細テーブル
+```
+
+* スキル明細テーブル
+```
 CREATE TABLE DB_PROMETEUS.SKILLDETAIL(
   SKILLDETAILID    VARCHAR(15),
   SKILLID        VARCHAR(10),  ##REFFERENCE SKILL.SKILLID
@@ -77,13 +86,18 @@ INSERT INTO DB_PROMETEUS.SKILLDETAIL VALUE
 ('AgileSem003' ,'アジャイル関連セミナー','アジャイル型開発手法に習得に向けた育成トレーニング'),
 ('JavaSem001'  ,'Java関連セミナー'      ,'Javaアーキテクト育成プログラム（オブジェクト指向習得）')
 ;
-##ユーザースキルテーブル
+```
+
+* ユーザースキルテーブル
+```
 CREATE TABLE DB_PROMETEUS.USERSKILL(
   USERID        VARCHAR(10),  ##REFFERENCE USER.USERID
   SKILLDETAILID    VARCHAR(15),  ##REFFERENCE SKILLDETAIL.SKILLDETAILID
   PRIMARY KEY(USERID,SKILLDETAILID)
 );
-##マスタテーブル
+```
+* マスタテーブル
+```
 CREATE TABLE DB_PROMETEUS.MASTER(
   MASTERID      VARCHAR(20),
   MASTERNAME      VARCHAR(50),
@@ -94,8 +108,10 @@ INSERT INTO DB_PROMETEUS.MASTER VALUE
 ('000002','License'),
 ('000003','Authority')
 ;
+```
 
-##マスタ明細テーブル
+* マスタ明細テーブル
+```
 CREATE TABLE DB_PROMETEUS.MASTERDETAIL(
   MASTERDETAILID    VARCHAR(10),
   MASTERID      VARCHAR(20),  ##REFFERENCE MASTER.MASTERID
@@ -103,16 +119,20 @@ CREATE TABLE DB_PROMETEUS.MASTERDETAIL(
   LABELDISPLAY    VARCHAR(50),  
   PRIMARY KEY(MASTERDETAILID)
 );
-##インフォメーションテーブル
+```
+* インフォメーションテーブル
+```
 CREATE TABLE DB_PROMETEUS.INFORMATION(
   INFOID        NT AUTO_INCREMENT,
   DISPLAYTEXT      VARCHAR(200),
   DISPLAYDATE      DATE,
   PRIMARY KEY(INFOID)
 );
+```
 
 
 ***
 RDSのMYSQLは初期設定のままだと日本語が文字化けする
 DBの文字コードを変更しないといけない。テーブルを作る前に実施するべし。
 https://qiita.com/moonbass630/items/79d753ba0fd2e7f48365
+***
