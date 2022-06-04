@@ -38,7 +38,9 @@
   * 使い方
     * vscodeのターミナル上で`prism mock ./dxStudyOpenApi.yaml -p 3000`をたたと、localホストの3000番ポートで各種APIサービスが上がる
     * 動作する前提としては、npmで「@stoplight/prism-cli」がインストールされている必要がある
-    * ただ、package.jsonのdependenciesに入っているので、`npm install`すれば自動で使えるはず
+    * ~~ただ、package.jsonのdependenciesに入っているので、`npm install`すれば自動で使えるはず~~
+  * prismはローカルで動作する必要があるので、グローバルインストールが必要。以下コマンド実行してください。  
+    ``` npm install -g @stoplight/prism-cli```
 * ~~ローカルAPIサーバの用意~~
   * ~~現時点（2021.6.4）でローカルで動作するAPIサービス環境を構築できた~~
   * ~~InteliJから、APIサービスを立ち上げ（APIサービスの利用ツール~~ -> [ここ](https://github.com/DxPrometheusGo/dx_study_wiki/wiki/%E5%88%A9%E7%94%A8%E3%83%84%E3%83%BC%E3%83%AB%EF%BC%88%E3%83%90%E3%83%83%E3%82%AF%E3%82%A8%E3%83%B3%E3%83%89API%EF%BC%89)）を参照）
