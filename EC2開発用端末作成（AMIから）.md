@@ -1,9 +1,10 @@
 ## ローカルではなくEC2のWindows端末を作って開発する手順
 ### AWSにログイン
-### 本部アカウントのほうにスイッチロール
-### 東京リージョン選択
-### EC2→AMI
-### AMI-ID: ami-0476bcb9ea92ae80c　Name:ec2-prometheus-win_ami01　を選択
+* 本部アカウントのほうにスイッチロール
+* 東京リージョン選択
+### EC2作成
+* EC2→AMI
+* AMI-ID: ami-0476bcb9ea92ae80c　Name:ec2-prometheus-win_ami01　を選択
 ### AMIからインスタンスを起動
 * 名前とタグ　→判別できる名前を入れる。
 * インスタンスタイプ　→t2.microになってるのでt2.mediumに変更
