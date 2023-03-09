@@ -1,3 +1,29 @@
+## （2023.03.09 追記）gradle buildが動かない場合
+#### 事象の解消方法が見つかりました（Teamsの新技術習得環境＞090_新技術全般交流チャネルに記載があります）
+#### 原因
+- gradle実行用のJavaに証明書が存在しないため
+#### 解消方法
+- 証明書の取得
+  - ブラウザから「https://repo.maven.apache.org」にアクセス
+  - f12の開発者ツール
+    - セキュリティタブをクリック
+    - 証明書を表示をクリック
+    - 詳細タブをクリック
+    - 選択した証明書をエクスポートを実行
+  - 上記でダウンロードされたcrtファイルを任意のフォルダに保存（例：```C:\Users\vvtc0016\.ssh\repo.maven.apache.org.cr```)
+- keytoolでJavaに証明書登録
+  - コマンドプロンプトを管理者で開く
+  - %Java_home%\binまでcd（場所はプロジェクトごとに違う可能性があります。InteliJからファイル＞プロジェクト構造＞SDKでみたら確実です）
+  - 以下コマンドを実行
+```
+keytool -import -alias "globalprotect" -file %保存した証明書ファイルまでのフルパス% -keystore "%Java_Home%\lib\security\cacerts"
+例）keytool -import -alias "globalprotect" -file C:\Users\vvtc0016\.ssh\repo.maven.apache.org.crt -keystore "C:\Users\vvtc0016\.jdks\openjdk-16.0.1\lib\security\cacerts"
+
+パスワードは「changeit」
+証明書を追加するかで「y」
+```
+- これでbuild実行→エラーが発生しなかったらOKです
+
 ## （2022.05.22 記載）gradle buildが動かない場合
 
 * 事象
