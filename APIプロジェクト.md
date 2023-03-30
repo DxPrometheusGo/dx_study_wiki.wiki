@@ -16,6 +16,3 @@ https://github.com/DxPrometheusGo/dx-ess-api.git
 平塚
 渡辺
 ```
-
-# 使い方
-* [リポジトリREAD-ME参照](https://github.com/DxPrometheusGo/dx-ess-api.git)
